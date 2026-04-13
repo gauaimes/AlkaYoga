@@ -1,12 +1,17 @@
 <div class="card border-none rounded-none shadow-sm">
     <p-menubar [model]="items" styleClass="border-none bg-transparent px-4 md:px-8">
         <ng-template #start>
-            <div class="flex items-center gap-3 mr-4 cursor-pointer" routerLink="/">
-                <img src="/public/header.png" alt="ALKA MIND & BOFY YOGA" class="h-10 w-auto" />
+            <div class="flex items-center gap-3 mr-4 cursor-pointer group" routerLink="/">
+                <img src="transperantHeaderlogo.png" 
+                     alt="ALKA Logo" 
+                     class="h-8 w-auto transition-transform duration-200 group-hover:scale-105" />
                 
-                <div class="flex flex-col leading-tight">
-                    <span class="text-xl font-bold tracking-widest text-primary">ALKA</span>
-                    <span class="text-[10px] uppercase tracking-[0.2em] text-muted-color">Mind & Body Yoga</span>
+                <div class="flex flex-col leading-none">
+                    <span class="text-lg md:text-xl font-bold tracking-widest text-primary">ALKA</span>
+                    
+                    <span class="text-[9px] uppercase tracking-[0.18em] text-muted-color opacity-75">
+                        Mind & Body Yoga
+                    </span>
                 </div>
             </div>
         </ng-template>
