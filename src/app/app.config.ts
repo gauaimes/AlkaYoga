@@ -11,9 +11,9 @@ const MyYogaPreset = definePreset(Aura, {
     semantic: {
         primary: {
             // We map our custom HEX code to the 500 (Primary) slot
-            50:  '#f4f7f4', 100: '#e3eae2', 200: '#c7d5c5', 
+            50: '#f4f7f4', 100: '#e3eae2', 200: '#c7d5c5',
             300: '#a3b8a1', 400: '#7a9678', 500: '#2D5A27', // <--- Your Primary
-            600: '#264d21', 700: '#1f3e1b', 800: '#183115', 
+            600: '#264d21', 700: '#1f3e1b', 800: '#183115',
             900: '#132811', 950: '#0a1609'
         },
         colorScheme: {
@@ -39,11 +39,11 @@ const MyYogaPreset = definePreset(Aura, {
 });
 
 export const appConfig: ApplicationConfig = {
-  providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
-    provideAnimationsAsync(),
-    providePrimeNG({
+    providers: [
+        provideBrowserGlobalErrorListeners(),
+        provideRouter(routes),
+        provideAnimationsAsync(),
+        providePrimeNG({
             theme: {
                 preset: MyYogaPreset,
                 options: {
@@ -56,5 +56,5 @@ export const appConfig: ApplicationConfig = {
             },
             ripple: true // Enable that "premium" click ripple effect
         })
-  ]
+    ]
 };
