@@ -1,50 +1,78 @@
 import { ApplicationConfig } from '@angular/core';
-import { provideRouter } from '@angular/router';
-import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
-
+import { provideRouter } from '@angular/router'; // <-- Add this import
+import { routes } from './app.routes';           // <-- Add this import
 import { providePrimeNG } from 'primeng/config';
 import { definePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
 
-import { routes } from './app.routes';
-
-const MyYogaPreset = definePreset(Aura, {
-  semantic: {
-    primary: {
-      50: '#f4f7f4',
-      100: '#e3eae2',
-      200: '#c7d5c5',
-      300: '#a3b8a1',
-      400: '#7a9678',
-      500: '#2D5A27',
-      600: '#264d21',
-      700: '#1f3e1b',
-      800: '#183115',
-      900: '#132811',
-      950: '#0a1609'
+const MyCustomPreset = definePreset(Aura, {
+    semantic: {
+        primary: {
+            50: '{violet.50}',
+            100: '{violet.100}',
+            200: '{violet.200}',
+            300: '{violet.300}',
+            400: '{violet.400}',
+            500: '{violet.500}',
+            600: '{violet.600}',
+            700: '{violet.700}',
+            800: '{violet.800}',
+            900: '{violet.900}',
+            950: '{violet.950}'
+        },
+        colorScheme: {
+            light: {
+                surface: {
+                    0: '#ffffff',
+                    50: '{zinc.50}',
+                    100: '{zinc.100}',
+                    200: '{zinc.200}',
+                    300: '{zinc.300}',
+                    400: '{zinc.400}',
+                    500: '{zinc.500}',
+                    600: '{zinc.600}',
+                    700: '{zinc.700}',
+                    800: '{zinc.800}',
+                    900: '{zinc.900}',
+                    950: '{zinc.950}'
+                }
+            },
+            dark: {
+                surface: {
+                    0: '#ffffff',
+                    50: '{slate.50}',
+                    100: '{slate.100}',
+                    200: '{slate.200}',
+                    300: '{slate.300}',
+                    400: '{slate.400}',
+                    500: '{slate.500}',
+                    600: '{slate.600}',
+                    700: '{slate.700}',
+                    800: '{slate.800}',
+                    900: '{slate.900}',
+                    950: '{slate.950}'
+                }
+            }
+        }
     }
-  }
 });
 
 export const appConfig: ApplicationConfig = {
-  providers: [
-    provideRouter(routes),
-    provideAnimationsAsync(),
-
-    providePrimeNG({
-      theme: {
-        preset: MyYogaPreset,
-        options: {
-          darkModeSelector: '.my-app-dark',
-          cssLayer: {
-            name: 'primeng',
-            order: 'theme, base, primeng'
-          }
-        }
-      },
-      ripple: true
-    })
-  ]
+    providers: [
+        provideRouter(routes), // <-- Essential: Enables your home page loading via router-outlet
+        providePrimeNG({
+            theme: {
+                preset: MyCustomPreset,
+                options: {
+                    darkModeSelector: '.my-app-dark',
+                    cssLayer: {
+                        name: 'primeng',
+                        order: 'theme, base, primeng'
+                    }
+                }
+            }
+        })
+    ]
 };
 
 // import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';

@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, signal, effect } from '@angular/core';
 import { updatePrimaryPalette, palette } from '@primeuix/themes';
 
 @Injectable({
@@ -7,37 +7,38 @@ import { updatePrimaryPalette, palette } from '@primeuix/themes';
 export class ThemeService {
 
   isDarkMode = signal<boolean>(this.getStoredDarkMode());
-
-  selectedColor = signal<string>('#2D5A27');
+  selectedColor = signal<string>(localStorage.getItem('color') || '#2D5A27');
 
   constructor() {
-    this.applyTheme();
+    // Elegant Angular Signal effect that runs automatically whenever dark mode or color modifications change
+    effect(() => {
+      const html = document.documentElement;
+      if (this.isDarkMode()) {
+        html.classList.add('my-app-dark');
+      } else {
+        html.classList.remove('my-app-dark');
+      }
+    });
+
+    // Handle color updates safely after app rendering cycle clears
+    effect(() => {
+      const color = this.selectedColor();
+      try {
+        updatePrimaryPalette(palette(color) as any);
+      } catch (e) {
+        console.warn('Theme palette initialization deferred safely.');
+      }
+    });
   }
 
   toggleDarkMode() {
     this.isDarkMode.set(!this.isDarkMode());
     localStorage.setItem('dark', String(this.isDarkMode()));
-
-    this.applyTheme();
   }
 
   updateTheme(color: string) {
     this.selectedColor.set(color);
     localStorage.setItem('color', color);
-
-    updatePrimaryPalette(palette(color) as any);
-
-    this.applyTheme();
-  }
-
-  private applyTheme() {
-    const html = document.documentElement;
-
-    if (this.isDarkMode()) {
-      html.classList.add('my-app-dark');
-    } else {
-      html.classList.remove('my-app-dark');
-    }
   }
 
   private getStoredDarkMode(): boolean {

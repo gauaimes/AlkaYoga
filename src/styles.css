@@ -2,36 +2,39 @@
 @import "tailwindcss-primeui";
 @import "primeicons/primeicons.css";
 
+/* 1. DARK MODE VARIANT (Tailwind v4 syntax) */
 @custom-variant dark (&:where(.my-app-dark, .my-app-dark *));
 
-/* BASE RESET */
+/* 2. BASE CANVAS RESET */
 html, body {
   margin: 0;
   padding: 0;
   height: 100%;
 }
 
-/* LIGHT MODE */
+/* 
+  3. DYNAMIC BACKGROUND RESET
+  Instead of forcing hardcoded #000000 or #ffffff, we map the canvas 
+  directly to PrimeNG's surface tokens. This ensures your body background 
+  seamlessly matches component cards, panels, and dropdown backgrounds.
+*/
 body {
-  background-color: #ffffff;
-  color: #111827; /* very safe dark gray */
-  transition: all 0.3s ease;
+  background-color: var(--p-surface-0);
+  color: var(--p-text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  
 }
 
-/* DARK MODE */
+
+
 .my-app-dark body {
-  background-color: #000000;
-  color: #f9fafb;
+  background-color: var(--p-surface-900);
+  color: var(--p-text-color);
 }
 
-/* SAFE TEXT FIX FOR PRIME NG */
-.p-menubar,
-.p-menuitem-text,
-.p-button {
-  color: inherit;
-}
-
-/* ANIMATION */
+/* 
+  4. CLEAN ANIMATIONS
+*/
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
@@ -40,6 +43,7 @@ body {
 .animate-fade-in {
   animation: fadeIn 0.8s ease-out;
 }
+
 
 
 
