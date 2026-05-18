@@ -1,4 +1,147 @@
 <div class="card border-none rounded-none shadow-sm">
+  <p-menubar
+    [model]="items"
+    styleClass="border-none bg-transparent px-4 md:px-8"
+  >
+
+    <ng-template pTemplate="start">
+
+      <div
+        class="flex items-center gap-3 mr-4 cursor-pointer group"
+      >
+
+        <img
+          src="transperantHeaderlogo.png"
+          alt="ALKA Logo"
+          class="h-16 w-auto transition-transform duration-200 group-hover:scale-105"
+        />
+
+        <div class="flex flex-col leading-none">
+
+          <span
+            class="text-lg md:text-xl font-bold tracking-widest text-[#c58361]"
+          >
+            ALKA
+          </span>
+
+          <span
+            class="text-[9px] uppercase tracking-[0.18em] text-[#c58361]"
+          >
+            Mind & Body Yoga
+          </span>
+
+        </div>
+
+      </div>
+
+    </ng-template>
+
+    <ng-template pTemplate="end">
+
+      <div class="flex items-center gap-3">
+
+        <p-button
+          [icon]="isDark ? 'pi pi-sun' : 'pi pi-moon'"
+          [rounded]="true"
+          [text]="true"
+          severity="secondary"
+          (click)="themeService.toggleDarkMode()"
+        >
+        </p-button>
+
+      </div>
+
+    </ng-template>
+
+  </p-menubar>
+</div>
+
+
+<!-- <div class="card border-none rounded-none shadow-sm">
+  <p-menubar
+    [model]="items"
+    styleClass="border-none bg-transparent px-4 md:px-8"
+  >
+    <ng-template pTemplate="start">
+      <div
+        class="flex items-center gap-3 mr-4 cursor-pointer group"
+      >
+        <img
+          src="transperantHeaderlogo.png"
+          alt="ALKA Logo"
+          class="h-8 w-auto transition-transform duration-200 group-hover:scale-105"
+        />
+
+        <div class="flex flex-col leading-none">
+          <span
+            class="text-lg md:text-xl font-bold tracking-widest text-[#c58361]"
+          >
+            ALKA
+          </span>
+
+          <span
+            class="text-[9px] uppercase tracking-[0.18em] text-[#c58361]"
+          >
+            Mind & Body Yoga
+          </span>
+        </div>
+      </div>
+    </ng-template>
+
+    <ng-template pTemplate="end">
+      <div class="flex items-center gap-3">
+
+        <p-button
+          [icon]="isDark ? 'pi pi-sun' : 'pi pi-moon'"
+          [rounded]="true"
+          [text]="true"
+          severity="secondary"
+          (click)="themeService.toggleDarkMode()"
+        >
+        </p-button>
+
+        <p-button
+          icon="pi pi-palette"
+          [rounded]="true"
+          [text]="true"
+          severity="secondary"
+          (click)="op.toggle($event)"
+        >
+        </p-button>
+
+        <p-popover #op>
+          <div class="flex flex-col gap-3 p-2">
+
+            <span
+              class="font-medium text-sm mb-1 block text-muted-color"
+            >
+              Choose your vibe
+            </span>
+
+            <div class="flex gap-3">
+
+              <div
+                *ngFor="let color of colorOptions"
+                (click)="themeService.updateTheme(color.code); op.hide()"
+                [style.background]="color.code"
+                class="w-8 h-8 rounded-full cursor-pointer hover:scale-110 transition-transform shadow-sm border border-surface"
+                [title]="color.name"
+              >
+              </div>
+
+            </div>
+
+          </div>
+        </p-popover>
+
+      </div>
+    </ng-template>
+  </p-menubar>
+</div> -->
+
+
+
+<!-- <div class="card border-none rounded-none shadow-sm">
     <p-menubar [model]="items" styleClass="border-none bg-transparent px-4 md:px-8">
         <ng-template #start>
             <div class="flex items-center gap-3 mr-4 cursor-pointer group" routerLink="/">
@@ -48,4 +191,4 @@
             </div>
         </ng-template>
     </p-menubar>
-</div>
+</div> -->

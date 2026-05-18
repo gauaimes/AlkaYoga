@@ -1,4 +1,50 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+@import "tailwindcss-primeui";
+@import "primeicons/primeicons.css";
+
+@custom-variant dark (&:where(.my-app-dark, .my-app-dark *));
+
+/* BASE RESET */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+/* LIGHT MODE */
+body {
+  background-color: #ffffff;
+  color: #111827; /* very safe dark gray */
+  transition: all 0.3s ease;
+}
+
+/* DARK MODE */
+.my-app-dark body {
+  background-color: #000000;
+  color: #f9fafb;
+}
+
+/* SAFE TEXT FIX FOR PRIME NG */
+.p-menubar,
+.p-menuitem-text,
+.p-button {
+  color: inherit;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out;
+}
+
+
+
+
+/* You can add global styles to this file, and also import other style files
 
 @import 'tailwindcss';
 @import "tailwindcss-primeui";
@@ -32,11 +78,11 @@
 } */
 
 
-@keyframes fadeIn {
+/* @keyframes fadeIn {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .animate-fade-in {
   animation: fadeIn 1s ease-out forwards;
-}
+} */ 
