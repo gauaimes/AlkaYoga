@@ -1,11 +1,12 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { RippleModule } from 'primeng/ripple';
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, ButtonModule, RippleModule],
+  standalone: true,
+  imports: [RouterLink, ButtonModule, RippleModule],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })

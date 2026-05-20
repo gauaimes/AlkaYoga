@@ -34,7 +34,8 @@ export class Header implements OnInit {
     this.items = [
       {
         label: 'Home',
-        icon: 'pi pi-home'
+        icon: 'pi pi-home',
+        routerLink: '/'
       },
       {
         label: 'About',
@@ -42,7 +43,8 @@ export class Header implements OnInit {
       },
       {
         label: 'Classes',
-        icon: 'pi pi-calendar'
+        icon: 'pi pi-calendar',
+        routerLink: '/classes'
       },
       {
         label: 'Contact',

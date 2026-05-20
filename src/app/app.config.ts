@@ -57,9 +57,12 @@ const MyCustomPreset = definePreset(Aura, {
     }
 });
 
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+
 export const appConfig: ApplicationConfig = {
     providers: [
         provideRouter(routes), // <-- Essential: Enables your home page loading via router-outlet
+        provideAnimationsAsync(), // <-- Added for responsive PrimeNG menus
         providePrimeNG({
             theme: {
                 preset: MyCustomPreset,
