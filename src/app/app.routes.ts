@@ -15,6 +15,14 @@ export const routes: Routes = [
         loadComponent: () => import("./features/auth/login/login.component").then(m => m.LoginComponent)
     },
     {
+        path: "products",
+        loadComponent: () => import("./features/products/products.component").then(m => m.ProductsComponent)
+    },
+    {
+        path: "cart",
+        loadComponent: () => import("./features/user/cart/cart.component").then(m => m.CartComponent)
+    },
+    {
         path: "register",
         loadComponent: () => import("./features/auth/register/register.component").then(m => m.RegisterComponent)
     },
@@ -35,6 +43,10 @@ export const routes: Routes = [
             {
                 path: "products",
                 loadComponent: () => import("./features/admin/manage-products/manage-products.component").then(m => m.ManageProductsComponent)
+            },
+            {
+                path: "inquiries",
+                loadComponent: () => import("./features/admin/manage-inquiries/manage-inquiries.component").then(m => m.ManageInquiriesComponent)
             }
         ]
     }

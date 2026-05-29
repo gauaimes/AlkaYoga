@@ -16,21 +16,42 @@
             </div>
         </ng-template>
 
+        <ng-template pTemplate="item" let-item>
+            <a *ngIf="item.routerLink" [routerLink]="item.routerLink" class="p-menubar-item-link cursor-pointer px-3 py-2 flex items-center gap-2">
+                <span [class]="item.icon"></span>
+                <span>{{ item.label | translate }}</span>
+            </a>
+            <a *ngIf="!item.routerLink" class="p-menubar-item-link cursor-pointer px-3 py-2 flex items-center gap-2">
+                <span [class]="item.icon"></span>
+                <span>{{ item.label | translate }}</span>
+            </a>
+        </ng-template>
+
         <ng-template pTemplate="end">
             <div class="flex items-center gap-1 md:gap-3">
+                <!-- Cart Button -->
+                <div class="relative mr-2">
+                    <p-button icon="pi pi-shopping-cart" [rounded]="true" [text]="true" severity="secondary" routerLink="/cart" [pTooltip]="'COMMON.VIEW_CART' | translate" tooltipPosition="bottom"></p-button>
+                    <p-badge *ngIf="cartService.cartTotalCount() > 0" [value]="cartService.cartTotalCount()" severity="danger" styleClass="absolute top-0 right-0 transform translate-x-1/4 -translate-y-1/4"></p-badge>
+                </div>
+
                 <!-- Auth Buttons -->
                 <ng-container *ngIf="!authService.isAuthenticated()">
-                    <p-button label="Login" icon="pi pi-user" [rounded]="true" [text]="true" severity="secondary" routerLink="/login"></p-button>
+                    <p-button [label]="'NAVBAR.LOGIN' | translate" icon="pi pi-user" [rounded]="true" [text]="true" severity="secondary" routerLink="/login" [pTooltip]="'NAVBAR.LOGIN' | translate" tooltipPosition="bottom"></p-button>
                 </ng-container>
 
                 <ng-container *ngIf="authService.isAuthenticated()">
-                    <p-button *ngIf="authService.isAdmin()" label="Dashboard" icon="pi pi-cog" [rounded]="true" [text]="true" severity="secondary" routerLink="/admin"></p-button>
-                    <p-button icon="pi pi-sign-out" [rounded]="true" [text]="true" severity="secondary" (click)="authService.logout()" pTooltip="Logout"></p-button>
+                    <p-button *ngIf="authService.isAdmin()" [label]="'NAVBAR.DASHBOARD' | translate" icon="pi pi-cog" [rounded]="true" [text]="true" severity="secondary" routerLink="/admin" [pTooltip]="'NAVBAR.DASHBOARD' | translate" tooltipPosition="bottom"></p-button>
+                    <p-button icon="pi pi-sign-out" [rounded]="true" [text]="true" severity="secondary" (click)="authService.logout()" [pTooltip]="'COMMON.LOGOUT' | translate" tooltipPosition="bottom"></p-button>
                 </ng-container>
+
+                <!-- Language Picker -->
+                <p-button icon="pi pi-globe" [rounded]="true" [text]="true" severity="secondary" (click)="langMenu.toggle($event)"></p-button>
+                <p-menu #langMenu [model]="langItems" [popup]="true"></p-menu>
 
                 <!-- Theme Toggle -->
                 <p-button [icon]="isDark ? 'pi pi-sun' : 'pi pi-moon'" [rounded]="true" [text]="true"
-                    severity="secondary" (click)="themeService.toggleDarkMode()">
+                    severity="secondary" (click)="themeService.toggleDarkMode()" [pTooltip]="'COMMON.TOGGLE_DARK_MODE' | translate" tooltipPosition="bottom">
                 </p-button>
             </div>
         </ng-template>

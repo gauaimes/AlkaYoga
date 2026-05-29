@@ -1,0 +1,24 @@
+{
+  "NAVBAR": {
+    "HOME": "Home",
+    "ABOUT": "About",
+    "CLASSES": "Classes",
+    "PRODUCTS": "Products",
+    "CONTACT": "Contact",
+    "LOGIN": "Login",
+    "DASHBOARD": "Dashboard"
+  },
+  "COMMON": {
+    "SEARCH": "Search...",
+    "VIEW_DETAILS": "View Details",
+    "ADD_TO_CART": "Add to Cart",
+    "SUBMIT": "Submit",
+    "CANCEL": "Cancel",
+    "SAVE": "Save",
+    "DELETE": "Delete",
+    "EDIT": "Edit",
+    "LOGOUT": "Logout",
+    "VIEW_CART": "View Cart",
+    "TOGGLE_DARK_MODE": "Toggle Dark Mode"
+  }
+}

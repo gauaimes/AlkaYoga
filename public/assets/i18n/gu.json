@@ -1,0 +1,24 @@
+{
+  "NAVBAR": {
+    "HOME": "ઘર",
+    "ABOUT": "અમારા વિશે",
+    "CLASSES": "વર્ગો",
+    "PRODUCTS": "ઉત્પાદનો",
+    "CONTACT": "સંપર્ક કરો",
+    "LOGIN": "લોગ ઇન",
+    "DASHBOARD": "ડેશબોર્ડ"
+  },
+  "COMMON": {
+    "SEARCH": "શોધો...",
+    "VIEW_DETAILS": "વિગતો જુઓ",
+    "ADD_TO_CART": "કાર્ટમાં ઉમેરો",
+    "SUBMIT": "સબમિટ કરો",
+    "CANCEL": "રદ કરો",
+    "SAVE": "સાચવો",
+    "DELETE": "કાઢી નાખો",
+    "EDIT": "સંપાદિત કરો",
+    "LOGOUT": "લોગ આઉટ",
+    "VIEW_CART": "કાર્ટ જુઓ",
+    "TOGGLE_DARK_MODE": "ડાર્ક મોડ ટૉગલ કરો"
+  }
+}

@@ -28,6 +28,11 @@ export class AdminLayoutComponent {
           label: 'Manage Products',
           icon: 'pi pi-fw pi-shopping-bag',
           routerLink: '/admin/products'
+        },
+        {
+          label: 'Purchase Inquiries',
+          icon: 'pi pi-fw pi-envelope',
+          routerLink: '/admin/inquiries'
         }
       ]
     },

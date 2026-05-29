@@ -1,0 +1,24 @@
+{
+  "NAVBAR": {
+    "HOME": "घर",
+    "ABOUT": "हमारे बारे में",
+    "CLASSES": "कक्षाएं",
+    "PRODUCTS": "उत्पाद",
+    "CONTACT": "संपर्क करें",
+    "LOGIN": "लॉग इन",
+    "DASHBOARD": "डैशबोर्ड"
+  },
+  "COMMON": {
+    "SEARCH": "खोजें...",
+    "VIEW_DETAILS": "विवरण देखें",
+    "ADD_TO_CART": "कार्ट में डालें",
+    "SUBMIT": "जमा करें",
+    "CANCEL": "रद्द करें",
+    "SAVE": "सहेजें",
+    "DELETE": "हटाएं",
+    "EDIT": "संपादित करें",
+    "LOGOUT": "लॉग आउट",
+    "VIEW_CART": "कार्ट देखें",
+    "TOGGLE_DARK_MODE": "डार्क मोड टॉगल करें"
+  }
+}

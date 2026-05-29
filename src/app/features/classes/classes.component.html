@@ -1,13 +1,21 @@
+<p-toast></p-toast>
+
 <section class="py-12 px-6 min-h-screen bg-surface-50 dark:bg-surface-950">
     <div class="max-w-7xl mx-auto">
-        <!-- Header -->
-        <div class="mb-10 text-center md:text-left">
-            <h1 class="text-4xl md:text-5xl font-bold text-surface-900 dark:text-surface-0 mb-4 tracking-tight">
-                Explore Our Classes
-            </h1>
-            <p class="text-lg text-muted-color max-w-2xl">
-                Find the perfect class to match your mood, experience level, and schedule.
-            </p>
+        <!-- Header & Search -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-6">
+            <div class="text-center md:text-left flex-1">
+                <h1 class="text-4xl md:text-5xl font-bold text-surface-900 dark:text-surface-0 mb-4 tracking-tight">
+                    Explore Our Classes
+                </h1>
+                <p class="text-lg text-muted-color max-w-2xl mb-4">
+                    Find the perfect class to match your mood, experience level, and schedule.
+                </p>
+                <p-iconfield iconPosition="left" class="w-full md:w-96 inline-block">
+                    <p-inputicon styleClass="pi pi-search" />
+                    <input pInputText type="text" [(ngModel)]="searchQuery" (input)="filterClasses()" placeholder="Search classes..." class="w-full" />
+                </p-iconfield>
+            </div>
         </div>
 
         <!-- Grid of Classes -->
@@ -37,19 +45,69 @@
                             <i class="pi pi-clock"></i> <span>{{ cls.duration }} min</span>
                         </div>
 
-                        <p class="text-surface-600 dark:text-surface-400 line-clamp-3 mb-4">
+                        <p class="text-surface-600 dark:text-surface-400 line-clamp-3 mb-4 grow">
                             {{ cls.description }}
                         </p>
 
                         <!-- Card Footer -->
                         <div class="flex items-center justify-between mt-auto pt-4 border-t border-surface-200 dark:border-surface-800">
                             <p-tag [value]="cls.difficulty" [severity]="getSeverity(cls.difficulty)" [rounded]="true"></p-tag>
-                            <p-button label="Book Now" icon="pi pi-arrow-right" iconPos="right" [text]="true" size="small"></p-button>
+                            <p-button label="Book Now" icon="pi pi-arrow-right" iconPos="right" [text]="true" size="small" (onClick)="openInquiry(cls)"></p-button>
                         </div>
                     </div>
 
                 </div>
             }
         </div>
+        
+        @if (classes.length === 0) {
+            <div class="text-center py-20">
+                <i class="pi pi-inbox text-6xl text-surface-300 dark:text-surface-600 mb-4 block"></i>
+                <h3 class="text-2xl font-medium text-surface-700 dark:text-surface-300">No classes found</h3>
+                <p class="text-muted-color mt-2">Try adjusting your search or category.</p>
+            </div>
+        }
     </div>
 </section>
+
+<!-- Class Inquiry Dialog -->
+<p-dialog [(visible)]="displayInquiryDialog" [modal]="true" [style]="{width: '90vw', maxWidth: '500px'}" header="Class Inquiry" [draggable]="false" [resizable]="false">
+    <ng-template pTemplate="content">
+        <p class="text-muted-color mb-6">
+            You are inquiring about <strong>{{ selectedClassForInquiry?.title }}</strong>. 
+            Please leave your details and our team will contact you shortly to confirm your booking.
+        </p>
+
+        <form [formGroup]="inquiryForm" (ngSubmit)="submitInquiry()" class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1">
+                <label class="text-sm font-medium">Full Name *</label>
+                <input pInputText formControlName="name" placeholder="Your Name" />
+            </div>
+
+            <div class="flex flex-col gap-1">
+                <label class="text-sm font-medium">Email *</label>
+                <input pInputText formControlName="email" type="email" placeholder="your@email.com" />
+            </div>
+
+            <div class="flex flex-col gap-1">
+                <label class="text-sm font-medium">Phone Number *</label>
+                <input pInputText formControlName="phone" placeholder="Phone Number" />
+            </div>
+
+            <div class="flex flex-col gap-1">
+                <label class="text-sm font-medium">Preferred Contact Method *</label>
+                <p-autocomplete [dropdown]="true" [suggestions]="filteredContactMethods" (completeMethod)="filterContactMethods($event)" formControlName="contactMethod" optionLabel="label" optionValue="value" styleClass="w-full"></p-autocomplete>
+            </div>
+
+            <div class="flex flex-col gap-1">
+                <label class="text-sm font-medium">Questions or Notes</label>
+                <textarea pTextarea formControlName="notes" rows="3" placeholder="Any specific requirements..."></textarea>
+            </div>
+        </form>
+    </ng-template>
+    
+    <ng-template pTemplate="footer">
+        <p-button label="Cancel" [text]="true" severity="secondary" (onClick)="displayInquiryDialog = false"></p-button>
+        <p-button label="Send Inquiry" icon="pi pi-send" [disabled]="inquiryForm.invalid" (onClick)="submitInquiry()" styleClass="bg-[#c58361] border-[#c58361]"></p-button>
+    </ng-template>
+</p-dialog>

@@ -13,7 +13,13 @@ import { MenuItem } from 'primeng/api';
 
 import { ThemeService } from '../../../services/theme.service';
 import { AuthService } from '../../../services/auth.service';
+import { CartService } from '../../../services/cart.service';
 import { RouterLink } from '@angular/router';
+import { BadgeModule } from 'primeng/badge';
+import { TooltipModule } from 'primeng/tooltip';
+import { MenuModule } from 'primeng/menu';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { LanguageService } from '../../../services/language.service';
 
 @Component({
   selector: 'app-header',
@@ -22,7 +28,11 @@ import { RouterLink } from '@angular/router';
     CommonModule,
     MenubarModule,
     ButtonModule,
-    RouterLink
+    BadgeModule,
+    RouterLink,
+    TooltipModule,
+    MenuModule,
+    TranslateModule
   ],
   templateUrl: './header.html',
   styleUrl: './header.css'
@@ -31,35 +41,55 @@ export class Header implements OnInit {
 
   themeService = inject(ThemeService);
   authService = inject(AuthService);
+  cartService = inject(CartService);
+  langService = inject(LanguageService);
+  translateService = inject(TranslateService);
 
   items: MenuItem[] = [];
+  langItems: MenuItem[] = [];
 
   ngOnInit() {
-    this.items = [
-      {
-        label: 'Home',
-        icon: 'pi pi-home',
-        routerLink: '/'
-      },
-      {
-        label: 'About',
-        icon: 'pi pi-user'
-      },
-      {
-        label: 'Classes',
-        icon: 'pi pi-calendar',
-        routerLink: '/classes'
-      },
-      {
-        label: 'Products',
-        icon: 'pi pi-shopping-bag',
-        routerLink: '/products'
-      },
-      {
-        label: 'Contact',
-        icon: 'pi pi-envelope'
-      }
-    ];
+    this.langService.currentLanguage; // We could use an effect, but translateService.onLangChange is easier
+
+    this.translateService.onLangChange.subscribe(() => {
+      this.updateMenu();
+    });
+    this.updateMenu();
+
+    this.langItems = this.langService.availableLanguages.map(lang => ({
+      label: lang.name,
+      command: () => this.langService.setLanguage(lang.code as any)
+    }));
+  }
+
+  updateMenu() {
+    this.translateService.get(['NAVBAR.HOME', 'NAVBAR.ABOUT', 'NAVBAR.CLASSES', 'NAVBAR.PRODUCTS', 'NAVBAR.CONTACT']).subscribe(translations => {
+      this.items = [
+        {
+          label: translations['NAVBAR.HOME'],
+          icon: 'pi pi-home',
+          routerLink: '/'
+        },
+        {
+          label: translations['NAVBAR.ABOUT'],
+          icon: 'pi pi-user'
+        },
+        {
+          label: translations['NAVBAR.CLASSES'],
+          icon: 'pi pi-calendar',
+          routerLink: '/classes'
+        },
+        {
+          label: translations['NAVBAR.PRODUCTS'],
+          icon: 'pi pi-shopping-bag',
+          routerLink: '/products'
+        },
+        {
+          label: translations['NAVBAR.CONTACT'],
+          icon: 'pi pi-envelope'
+        }
+      ];
+    });
   }
 
   get isDark(): boolean {

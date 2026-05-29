@@ -2,7 +2,7 @@ import { Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { catchError, map, tap } from 'rxjs/operators';
-import { of, Observable } from 'rxjs';
+import { of, Observable, throwError, delay } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -36,19 +36,41 @@ export class AuthService {
   }
 
   login(credentials: any): Observable<any> {
-    // Replace with your actual .NET endpoint
-    return this.http.post<any>('/api/auth/login', credentials).pipe(
-      tap(response => {
-        if (response && response.token) {
+    // Mock Authentication for testing
+    if (credentials.email === 'admin@yoga.com' && credentials.password === 'password123') {
+      const mockResponse = {
+        token: 'mock-admin-token',
+        role: 'Admin'
+      };
+      
+      return of(mockResponse).pipe(
+        delay(500), // Simulate network latency
+        tap(response => {
           localStorage.setItem(this.tokenKey, response.token);
-          if (response.role) {
-             localStorage.setItem('userRole', response.role);
-          }
+          localStorage.setItem('userRole', response.role);
           this.isAuthenticated.set(true);
           this.isAdmin.set(this.checkIfAdmin());
-        }
-      })
-    );
+        })
+      );
+    } else if (credentials.email === 'user@yoga.com' && credentials.password === 'password123') {
+      const mockResponse = {
+        token: 'mock-user-token',
+        role: 'User'
+      };
+      
+      return of(mockResponse).pipe(
+        delay(500),
+        tap(response => {
+          localStorage.setItem(this.tokenKey, response.token);
+          localStorage.setItem('userRole', response.role);
+          this.isAuthenticated.set(true);
+          this.isAdmin.set(this.checkIfAdmin());
+        })
+      );
+    }
+
+    // Simulate invalid credentials
+    return throwError(() => new Error('Invalid credentials')).pipe(delay(500));
   }
 
   register(userData: any): Observable<any> {
