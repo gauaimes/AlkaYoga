@@ -1,5 +1,7 @@
 import { ApplicationConfig } from '@angular/core';
-import { provideRouter } from '@angular/router'; // <-- Add this import
+import { provideRouter, withInMemoryScrolling } from '@angular/router'; // <-- Add this import
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { jwtInterceptor } from './core/interceptors/jwt.interceptor';
 import { routes } from './app.routes';           // <-- Add this import
 import { providePrimeNG } from 'primeng/config';
 import { definePreset } from '@primeuix/themes';
@@ -61,7 +63,8 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
 
 export const appConfig: ApplicationConfig = {
     providers: [
-        provideRouter(routes), // <-- Essential: Enables your home page loading via router-outlet
+        provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'enabled' })), // <-- Essential: Enables your home page loading via router-outlet
+        provideHttpClient(withInterceptors([jwtInterceptor])),
         provideAnimationsAsync(), // <-- Added for responsive PrimeNG menus
         providePrimeNG({
             theme: {

@@ -1,3 +1,4 @@
+<p-toast position="bottom-right"></p-toast>
 <section class="relative flex items-center justify-center min-h-[90vh] w-full py-16 px-6 overflow-hidden 
                  bg-[url('/thumbnaillandscape.png')] bg-cover bg-center bg-fixed bg-no-repeat shadow-inner">
     
@@ -84,7 +85,7 @@
         
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <!-- Card 1 -->
-            <div class="relative h-96 rounded-[2rem] overflow-hidden group cursor-pointer shadow-xl">
+            <div class="relative h-96 rounded-[2rem] overflow-hidden group cursor-pointer shadow-xl" [routerLink]="['/classes']" [queryParams]="{category: 'Power'}">
                 <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Flexibility" />
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
                 <div class="absolute bottom-0 left-0 p-8">
@@ -94,7 +95,7 @@
             </div>
 
             <!-- Card 2 -->
-            <div class="relative h-96 rounded-[2rem] overflow-hidden group cursor-pointer shadow-xl">
+            <div class="relative h-96 rounded-[2rem] overflow-hidden group cursor-pointer shadow-xl" [routerLink]="['/classes']" [queryParams]="{category: 'Restorative'}">
                 <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=800&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Pain Relief" />
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
                 <div class="absolute bottom-0 left-0 p-8">
@@ -104,7 +105,7 @@
             </div>
 
             <!-- Card 3 -->
-            <div class="relative h-96 rounded-[2rem] overflow-hidden group cursor-pointer shadow-xl">
+            <div class="relative h-96 rounded-[2rem] overflow-hidden group cursor-pointer shadow-xl" [routerLink]="['/classes']" [queryParams]="{category: 'Meditation'}">
                 <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Meditation" />
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
                 <div class="absolute bottom-0 left-0 p-8">
@@ -257,29 +258,50 @@
         <div class="w-full lg:w-2/3">
             <div class="bg-white dark:bg-surface-900 rounded-[2rem] shadow-xl border border-surface-200 dark:border-surface-800 p-8 md:p-12">
                 <h3 class="text-2xl font-bold text-surface-900 dark:text-surface-0 mb-6">Send an Inquiry</h3>
-                <form class="flex flex-col gap-6" (submit)="$event.preventDefault()">
+                <form class="flex flex-col gap-6" [formGroup]="contactForm" (ngSubmit)="submitForm()">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div class="flex flex-col gap-2">
                             <label class="text-sm font-medium text-surface-700 dark:text-surface-300">First Name</label>
-                            <input type="text" placeholder="Jane" class="px-4 py-3 rounded-xl bg-surface-50 dark:bg-surface-950 border border-surface-300 dark:border-surface-700 text-surface-900 dark:text-white focus:outline-none focus:border-[#c58361] focus:ring-1 focus:ring-[#c58361] transition-colors" />
+                            <input type="text" pInputText placeholder="Jane" formControlName="firstName" class="px-4 py-3 rounded-xl bg-surface-50 dark:bg-surface-950 border border-surface-300 dark:border-surface-700 text-surface-900 dark:text-white focus:outline-none focus:border-[#c58361] focus:ring-1 focus:ring-[#c58361] transition-colors" />
+                            @if (contactForm.get('firstName')?.invalid && contactForm.get('firstName')?.touched) {
+                                <small class="text-red-500">First name is required</small>
+                            }
                         </div>
                         <div class="flex flex-col gap-2">
                             <label class="text-sm font-medium text-surface-700 dark:text-surface-300">Last Name</label>
-                            <input type="text" placeholder="Doe" class="px-4 py-3 rounded-xl bg-surface-50 dark:bg-surface-950 border border-surface-300 dark:border-surface-700 text-surface-900 dark:text-white focus:outline-none focus:border-[#c58361] focus:ring-1 focus:ring-[#c58361] transition-colors" />
+                            <input type="text" pInputText placeholder="Doe" formControlName="lastName" class="px-4 py-3 rounded-xl bg-surface-50 dark:bg-surface-950 border border-surface-300 dark:border-surface-700 text-surface-900 dark:text-white focus:outline-none focus:border-[#c58361] focus:ring-1 focus:ring-[#c58361] transition-colors" />
+                            @if (contactForm.get('lastName')?.invalid && contactForm.get('lastName')?.touched) {
+                                <small class="text-red-500">Last name is required</small>
+                            }
                         </div>
                     </div>
                     
-                    <div class="flex flex-col gap-2">
-                        <label class="text-sm font-medium text-surface-700 dark:text-surface-300">Email Address</label>
-                        <input type="email" placeholder="jane@example.com" class="px-4 py-3 rounded-xl bg-surface-50 dark:bg-surface-950 border border-surface-300 dark:border-surface-700 text-surface-900 dark:text-white focus:outline-none focus:border-[#c58361] focus:ring-1 focus:ring-[#c58361] transition-colors" />
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-medium text-surface-700 dark:text-surface-300">Email Address</label>
+                            <input type="email" pInputText placeholder="jane@example.com" formControlName="email" class="px-4 py-3 rounded-xl bg-surface-50 dark:bg-surface-950 border border-surface-300 dark:border-surface-700 text-surface-900 dark:text-white focus:outline-none focus:border-[#c58361] focus:ring-1 focus:ring-[#c58361] transition-colors" />
+                            @if (contactForm.get('email')?.invalid && contactForm.get('email')?.touched) {
+                                <small class="text-red-500">Valid email is required</small>
+                            }
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-medium text-surface-700 dark:text-surface-300">Phone Number</label>
+                            <div class="flex gap-2">
+                                <p-select [options]="countries" formControlName="countryCode" optionLabel="label" optionValue="value" styleClass="w-32 rounded-xl bg-surface-50 dark:bg-surface-950 border-surface-300 dark:border-surface-700"></p-select>
+                                <input type="tel" pInputText placeholder="(555) 000-0000" formControlName="phone" class="flex-1 px-4 py-3 rounded-xl bg-surface-50 dark:bg-surface-950 border border-surface-300 dark:border-surface-700 text-surface-900 dark:text-white focus:outline-none focus:border-[#c58361] focus:ring-1 focus:ring-[#c58361] transition-colors" />
+                            </div>
+                        </div>
                     </div>
 
                     <div class="flex flex-col gap-2">
                         <label class="text-sm font-medium text-surface-700 dark:text-surface-300">How can we help?</label>
-                        <textarea rows="4" placeholder="Tell us what you're looking for..." class="px-4 py-3 rounded-xl bg-surface-50 dark:bg-surface-950 border border-surface-300 dark:border-surface-700 text-surface-900 dark:text-white focus:outline-none focus:border-[#c58361] focus:ring-1 focus:ring-[#c58361] transition-colors resize-none"></textarea>
+                        <textarea rows="4" pTextarea placeholder="Tell us what you're looking for..." formControlName="message" class="px-4 py-3 rounded-xl bg-surface-50 dark:bg-surface-950 border border-surface-300 dark:border-surface-700 text-surface-900 dark:text-white focus:outline-none focus:border-[#c58361] focus:ring-1 focus:ring-[#c58361] transition-colors resize-none"></textarea>
+                        @if (contactForm.get('message')?.invalid && contactForm.get('message')?.touched) {
+                            <small class="text-red-500">Message is required</small>
+                        }
                     </div>
 
-                    <p-button label="Send Message" icon="pi pi-send" iconPos="right" size="large" styleClass="w-full bg-[#c58361] border-[#c58361] hover:bg-[#a66a4d] shadow-md mt-2"></p-button>
+                    <p-button type="submit" label="Send Message" icon="pi pi-send" iconPos="right" size="large" [loading]="isSubmitting()" styleClass="w-full bg-[#c58361] border-[#c58361] hover:bg-[#a66a4d] shadow-md mt-2"></p-button>
                 </form>
             </div>
         </div>

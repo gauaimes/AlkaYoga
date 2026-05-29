@@ -2,7 +2,7 @@
     class="w-full bg-white dark:bg-zinc-950 border-b border-[var(--p-content-border-color)] shadow-sm transition-colors duration-300">
     <p-menubar [model]="items" styleClass="border-none bg-transparent px-4 md:px-8 !py-0 min-h-10 flex items-center">
         <ng-template pTemplate="start">
-            <div class="flex items-center gap-3 mr-4 cursor-pointer group">
+            <div class="flex items-center gap-3 mr-4 cursor-pointer group" routerLink="/">
                 <img src="transperantHeaderlogo.png" alt="ALKA Logo"
                     class="h-12 w-auto transition-transform duration-200 group-hover:scale-105" />
                 <div class="flex flex-col leading-none">
@@ -17,7 +17,18 @@
         </ng-template>
 
         <ng-template pTemplate="end">
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1 md:gap-3">
+                <!-- Auth Buttons -->
+                <ng-container *ngIf="!authService.isAuthenticated()">
+                    <p-button label="Login" icon="pi pi-user" [rounded]="true" [text]="true" severity="secondary" routerLink="/login"></p-button>
+                </ng-container>
+
+                <ng-container *ngIf="authService.isAuthenticated()">
+                    <p-button *ngIf="authService.isAdmin()" label="Dashboard" icon="pi pi-cog" [rounded]="true" [text]="true" severity="secondary" routerLink="/admin"></p-button>
+                    <p-button icon="pi pi-sign-out" [rounded]="true" [text]="true" severity="secondary" (click)="authService.logout()" pTooltip="Logout"></p-button>
+                </ng-container>
+
+                <!-- Theme Toggle -->
                 <p-button [icon]="isDark ? 'pi pi-sun' : 'pi pi-moon'" [rounded]="true" [text]="true"
                     severity="secondary" (click)="themeService.toggleDarkMode()">
                 </p-button>

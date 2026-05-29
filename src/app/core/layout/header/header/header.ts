@@ -12,6 +12,8 @@ import { ButtonModule } from 'primeng/button';
 import { MenuItem } from 'primeng/api';
 
 import { ThemeService } from '../../../services/theme.service';
+import { AuthService } from '../../../services/auth.service';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-header',
@@ -19,7 +21,8 @@ import { ThemeService } from '../../../services/theme.service';
   imports: [
     CommonModule,
     MenubarModule,
-    ButtonModule
+    ButtonModule,
+    RouterLink
   ],
   templateUrl: './header.html',
   styleUrl: './header.css'
@@ -27,6 +30,7 @@ import { ThemeService } from '../../../services/theme.service';
 export class Header implements OnInit {
 
   themeService = inject(ThemeService);
+  authService = inject(AuthService);
 
   items: MenuItem[] = [];
 
@@ -45,6 +49,11 @@ export class Header implements OnInit {
         label: 'Classes',
         icon: 'pi pi-calendar',
         routerLink: '/classes'
+      },
+      {
+        label: 'Products',
+        icon: 'pi pi-shopping-bag',
+        routerLink: '/products'
       },
       {
         label: 'Contact',

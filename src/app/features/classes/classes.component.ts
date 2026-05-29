@@ -1,4 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 
 import { ClassService, YogaClass } from '../../core/services/class.service';
 
@@ -14,13 +15,30 @@ import { TagModule } from 'primeng/tag';
 })
 export class ClassesComponent implements OnInit {
   classService = inject(ClassService);
+  route = inject(ActivatedRoute);
 
+  allClasses: YogaClass[] = [];
   classes: YogaClass[] = [];
+  selectedCategory: string | null = null;
 
   ngOnInit() {
     this.classService.getClasses().subscribe((data) => {
-      this.classes = data;
+      this.allClasses = data;
+      this.filterClasses();
     });
+
+    this.route.queryParams.subscribe(params => {
+      this.selectedCategory = params['category'] || null;
+      this.filterClasses();
+    });
+  }
+
+  filterClasses() {
+    if (this.selectedCategory) {
+      this.classes = this.allClasses.filter(c => c.category.toLowerCase() === this.selectedCategory?.toLowerCase());
+    } else {
+      this.classes = [...this.allClasses];
+    }
   }
 
   getSeverity(difficulty: string): 'success' | 'info' | 'warn' | 'danger' {

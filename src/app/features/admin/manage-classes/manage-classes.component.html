@@ -1,0 +1,75 @@
+<div class="mb-6 flex justify-between items-center">
+  <h1 class="text-3xl font-bold text-surface-900 dark:text-surface-0">Manage Classes</h1>
+  <p-button label="Add New Class" icon="pi pi-plus" (click)="showDialogToAdd()" styleClass="bg-[#c58361] border-[#c58361]"></p-button>
+</div>
+
+<div class="bg-white dark:bg-surface-900 rounded-xl shadow-sm border border-surface-200 dark:border-surface-800 p-4">
+  <p-table [value]="classes" [paginator]="true" [rows]="10" responsiveLayout="scroll">
+    <ng-template pTemplate="header">
+        <tr>
+            <th>Title</th>
+            <th>Instructor</th>
+            <th>Category</th>
+            <th>Difficulty</th>
+            <th>Duration</th>
+            <th>Actions</th>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-cls>
+        <tr>
+            <td class="font-medium">{{cls.title}}</td>
+            <td>{{cls.instructor}}</td>
+            <td>{{cls.category}}</td>
+            <td><p-tag [value]="cls.difficulty" [severity]="getSeverity(cls.difficulty)"></p-tag></td>
+            <td>{{cls.duration}} min</td>
+            <td>
+                <div class="flex gap-2">
+                    <p-button icon="pi pi-pencil" [text]="true" [rounded]="true" severity="info"></p-button>
+                    <p-button icon="pi pi-trash" [text]="true" [rounded]="true" severity="danger"></p-button>
+                </div>
+            </td>
+        </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<!-- Add Class Dialog -->
+<p-dialog header="Class Details" [(visible)]="displayDialog" [modal]="true" [style]="{width: '50vw'}" [draggable]="false" [resizable]="false">
+    <div class="flex flex-col gap-6 py-4">
+        
+        <div class="flex flex-col gap-2">
+            <label class="font-medium text-surface-700">Class Image</label>
+            <!-- In PrimeNG 18+, fileupload works nicely for mockups -->
+            <p-fileUpload mode="basic" chooseLabel="Choose Image" accept="image/*" maxFileSize="1000000"></p-fileUpload>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <div class="flex flex-col gap-2">
+                <label class="font-medium text-surface-700">Title</label>
+                <input pInputText />
+            </div>
+            <div class="flex flex-col gap-2">
+                <label class="font-medium text-surface-700">Instructor</label>
+                <input pInputText />
+            </div>
+            <div class="flex flex-col gap-2">
+                <label class="font-medium text-surface-700">Category</label>
+                <input pInputText placeholder="e.g. Flow, Power" />
+            </div>
+            <div class="flex flex-col gap-2">
+                <label class="font-medium text-surface-700">Difficulty</label>
+                <input pInputText />
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+            <label class="font-medium text-surface-700">Description</label>
+            <textarea pTextarea rows="3"></textarea>
+        </div>
+    </div>
+    
+    <ng-template pTemplate="footer">
+        <p-button icon="pi pi-times" (click)="displayDialog=false" label="Cancel" styleClass="p-button-text"></p-button>
+        <p-button icon="pi pi-check" (click)="saveClass()" label="Save" styleClass="bg-[#c58361] border-[#c58361]"></p-button>
+    </ng-template>
+</p-dialog>
