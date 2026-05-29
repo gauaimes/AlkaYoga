@@ -48,8 +48,16 @@
 
         <div class="grid grid-cols-2 gap-4">
             <div class="flex flex-col gap-2">
-                <label class="font-medium text-surface-700">Title</label>
-                <input pInputText />
+                <label class="font-medium text-surface-700">Title (English)</label>
+                <input pInputText [(ngModel)]="productForm.title" />
+            </div>
+            <div class="flex flex-col gap-2">
+                <label class="font-medium text-surface-700">Title (Hindi)</label>
+                <input pInputText [(ngModel)]="productForm.title_hi" />
+            </div>
+            <div class="flex flex-col gap-2">
+                <label class="font-medium text-surface-700">Title (Gujarati)</label>
+                <input pInputText [(ngModel)]="productForm.title_gu" />
             </div>
             <div class="flex flex-col gap-2">
                 <label class="font-medium text-surface-700">Category</label>
@@ -64,17 +72,25 @@
             </div>
             <div class="flex flex-col gap-2">
                 <label class="font-medium text-surface-700">Price ($)</label>
-                <p-inputNumber mode="currency" currency="USD" locale="en-US"></p-inputNumber>
+                <p-inputNumber mode="currency" currency="USD" locale="en-US" [(ngModel)]="productForm.price"></p-inputNumber>
             </div>
             <div class="flex flex-col gap-2">
                 <label class="font-medium text-surface-700">Stock Quantity</label>
-                <p-inputNumber [showButtons]="true" [min]="0"></p-inputNumber>
+                <p-inputNumber [showButtons]="true" [min]="0" [(ngModel)]="productForm.stock"></p-inputNumber>
             </div>
         </div>
 
         <div class="flex flex-col gap-2">
-            <label class="font-medium text-surface-700">Description</label>
-            <textarea pTextarea rows="3"></textarea>
+            <label class="font-medium text-surface-700">Description (English)</label>
+            <textarea pTextarea rows="3" [(ngModel)]="productForm.description"></textarea>
+        </div>
+        <div class="flex flex-col gap-2">
+            <label class="font-medium text-surface-700">Description (Hindi)</label>
+            <textarea pTextarea rows="3" [(ngModel)]="productForm.description_hi"></textarea>
+        </div>
+        <div class="flex flex-col gap-2">
+            <label class="font-medium text-surface-700">Description (Gujarati)</label>
+            <textarea pTextarea rows="3" [(ngModel)]="productForm.description_gu"></textarea>
         </div>
     </div>
     

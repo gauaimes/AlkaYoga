@@ -25,7 +25,7 @@
                     
                     <!-- Image Header -->
                     <div class="relative h-48 overflow-hidden bg-surface-200 dark:bg-surface-800 shrink-0">
-                        <img [src]="cls.image" [alt]="cls.title" class="w-full h-full object-cover" />
+                        <img [src]="cls.image" [alt]="cls | localize:'title'" class="w-full h-full object-cover" />
                         <div class="absolute top-4 right-4">
                             <p-tag [value]="cls.category" [rounded]="true" styleClass="bg-black/60 text-white backdrop-blur-md border border-white/20 px-3 py-1 text-sm font-semibold"></p-tag>
                         </div>
@@ -35,7 +35,7 @@
                     <div class="flex flex-col grow p-5">
                         <div class="flex justify-between items-start mb-2">
                             <h2 class="text-2xl font-bold text-surface-900 dark:text-surface-0 leading-tight">
-                                {{ cls.title }}
+                                {{ cls | localize:'title' }}
                             </h2>
                         </div>
                         
@@ -46,7 +46,7 @@
                         </div>
 
                         <p class="text-surface-600 dark:text-surface-400 line-clamp-3 mb-4 grow">
-                            {{ cls.description }}
+                            {{ cls | localize:'description' }}
                         </p>
 
                         <!-- Card Footer -->

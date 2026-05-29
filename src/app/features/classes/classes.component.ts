@@ -15,6 +15,7 @@ import { AutoCompleteModule, AutoCompleteCompleteEvent } from 'primeng/autocompl
 import { TextareaModule } from 'primeng/textarea';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
+import { LocalizePipe } from '../../core/pipes/localize.pipe';
 
 @Component({
   selector: 'app-classes',
@@ -22,7 +23,7 @@ import { InputIconModule } from 'primeng/inputicon';
   imports: [
     CommonModule, FormsModule, ReactiveFormsModule, 
     ButtonModule, TagModule, InputTextModule, 
-    DialogModule, ToastModule, AutoCompleteModule, TextareaModule, IconFieldModule, InputIconModule
+    DialogModule, ToastModule, AutoCompleteModule, TextareaModule, IconFieldModule, InputIconModule, LocalizePipe
   ],
   providers: [MessageService],
   templateUrl: './classes.component.html',

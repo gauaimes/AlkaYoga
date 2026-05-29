@@ -52,14 +52,17 @@ export class ManageClassesComponent implements OnInit {
       { id: 2, title: 'Deep Restorative Yin', instructor: 'Marcus Chen', difficulty: 'Beginner', category: 'Restorative', duration: 60 }
     ];
   }
+  classForm: any = {};
 
   showDialogToAdd() {
+    this.classForm = {};
     this.displayDialog = true;
   }
 
   saveClass() {
+    this.classForm.id = Date.now();
+    this.classes.unshift({ ...this.classForm });
     this.displayDialog = false;
-    // In a real app, call service to save to .NET API
   }
 
   getSeverity(difficulty: string): 'success' | 'info' | 'warn' | 'danger' {

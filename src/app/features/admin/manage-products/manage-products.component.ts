@@ -59,13 +59,17 @@ export class ManageProductsComponent implements OnInit {
       { id: 2, title: 'Cork Blocks (Set of 2)', price: 30.00, stock: 42, category: 'Props' }
     ];
   }
+  productForm: any = {};
 
   showDialogToAdd() {
+    this.productForm = {};
     this.displayDialog = true;
   }
 
   saveProduct() {
+    this.productForm.id = Date.now();
+    this.productForm.category = this.selectedCategory;
+    this.products.unshift({ ...this.productForm });
     this.displayDialog = false;
-    // In a real app, call service to save to .NET API
   }
 }
