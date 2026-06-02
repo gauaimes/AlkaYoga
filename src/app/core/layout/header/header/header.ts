@@ -63,7 +63,12 @@ export class Header implements OnInit {
   }
 
   updateMenu() {
-    this.translateService.get(['NAVBAR.HOME', 'NAVBAR.ABOUT', 'NAVBAR.CLASSES', 'NAVBAR.PRODUCTS', 'NAVBAR.CONTACT']).subscribe(translations => {
+    this.translateService.get([
+      'NAVBAR.HOME', 'NAVBAR.ABOUT', 'NAVBAR.CLASSES', 'NAVBAR.GENERAL_CLASSES', 'NAVBAR.KIDS_CLASSES', 
+      'NAVBAR.THERAPY_BACK_PAIN', 'NAVBAR.THERAPY_NECK_SHOULDER', 'NAVBAR.THERAPY_STRESS_ANXIETY', 
+      'NAVBAR.THERAPY_ARTHRITIS_JOINT', 'NAVBAR.THERAPY_HYPERTENSION_HEART', 'NAVBAR.THERAPY_WOMENS_HEALTH', 
+      'NAVBAR.THERAPY_FACIAL_REJUVENATION', 'NAVBAR.PRODUCTS', 'NAVBAR.CONTACT'
+    ]).subscribe(translations => {
       this.items = [
         {
           label: translations['NAVBAR.HOME'],
@@ -77,7 +82,74 @@ export class Header implements OnInit {
         {
           label: translations['NAVBAR.CLASSES'],
           icon: 'pi pi-calendar',
-          routerLink: '/classes'
+          routerLink: '/classes',
+          items: [
+            {
+              label: translations['NAVBAR.THERAPY_BACK_PAIN'],
+              icon: 'pi pi-heart',
+              routerLink: '/classes',
+              queryParams: { category: 'BackPain' }
+            },
+            {
+              label: translations['NAVBAR.THERAPY_NECK_SHOULDER'],
+              icon: 'pi pi-heart',
+              routerLink: '/classes',
+              queryParams: { category: 'NeckShoulder' }
+            },
+            {
+              label: translations['NAVBAR.THERAPY_STRESS_ANXIETY'],
+              icon: 'pi pi-heart',
+              routerLink: '/classes',
+              queryParams: { category: 'StressAnxiety' }
+            },
+            {
+              label: translations['NAVBAR.THERAPY_ARTHRITIS_JOINT'],
+              icon: 'pi pi-heart',
+              routerLink: '/classes',
+              queryParams: { category: 'Arthritis' }
+            },
+            {
+              label: translations['NAVBAR.THERAPY_HYPERTENSION_HEART'],
+              icon: 'pi pi-heart',
+              routerLink: '/classes',
+              queryParams: { category: 'Hypertension' }
+            },
+            {
+              label: translations['NAVBAR.THERAPY_WOMENS_HEALTH'],
+              icon: 'pi pi-heart',
+              routerLink: '/classes',
+              queryParams: { category: 'WomensHealth' }
+            },
+            {
+              label: translations['NAVBAR.THERAPY_FACIAL_REJUVENATION'],
+              icon: 'pi pi-heart',
+              routerLink: '/classes',
+              queryParams: { category: 'FacialRejuvenation' }
+            },
+            {
+              separator: true
+            },
+            {
+              label: translations['NAVBAR.GENERAL_CLASSES'],
+              icon: 'pi pi-users',
+              routerLink: '/classes',
+              queryParams: { category: 'General' }
+            },
+            {
+              label: translations['NAVBAR.KIDS_CLASSES'],
+              icon: 'pi pi-face-smile',
+              routerLink: '/classes',
+              queryParams: { category: 'Kids' }
+            },
+            {
+              separator: true
+            },
+            {
+              label: 'View All Classes',
+              icon: 'pi pi-search',
+              routerLink: '/classes'
+            }
+          ]
         },
         {
           label: translations['NAVBAR.PRODUCTS'],
