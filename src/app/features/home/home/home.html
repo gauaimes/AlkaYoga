@@ -379,6 +379,21 @@
                     </div>
 
                     <div class="flex flex-col gap-2">
+                        <label class="text-sm font-medium text-surface-700 dark:text-surface-300">Interested Class (Optional)</label>
+                        <p-cascadeselect 
+                            formControlName="interestedClass" 
+                            [options]="classCategories" 
+                            optionLabel="cname" 
+                            optionGroupLabel="name" 
+                            [optionGroupChildren]="['classes']" 
+                            placeholder="Select a Class Category"
+                            appendTo="body"
+                            styleClass="w-full"
+                            class="w-full"
+                        ></p-cascadeselect>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
                         <label class="text-sm font-medium text-surface-700 dark:text-surface-300">How can we help?</label>
                         <textarea rows="4" pTextarea placeholder="Tell us what you're looking for..." formControlName="message" class="px-4 py-3 rounded-xl bg-surface-50 dark:bg-surface-950 border border-surface-300 dark:border-surface-700 text-surface-900 dark:text-white focus:outline-none focus:border-[#c58361] focus:ring-1 focus:ring-[#c58361] transition-colors resize-none"></textarea>
                         @if (contactForm.get('message')?.invalid && contactForm.get('message')?.touched) {

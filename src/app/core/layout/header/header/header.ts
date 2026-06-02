@@ -82,64 +82,79 @@ export class Header implements OnInit {
         {
           label: translations['NAVBAR.CLASSES'],
           icon: 'pi pi-calendar',
-          routerLink: '/classes',
           items: [
             {
-              label: translations['NAVBAR.THERAPY_BACK_PAIN'],
+              label: 'Therapeutic Yoga',
               icon: 'pi pi-heart',
-              routerLink: '/classes',
-              queryParams: { category: 'BackPain' }
-            },
-            {
-              label: translations['NAVBAR.THERAPY_NECK_SHOULDER'],
-              icon: 'pi pi-heart',
-              routerLink: '/classes',
-              queryParams: { category: 'NeckShoulder' }
-            },
-            {
-              label: translations['NAVBAR.THERAPY_STRESS_ANXIETY'],
-              icon: 'pi pi-heart',
-              routerLink: '/classes',
-              queryParams: { category: 'StressAnxiety' }
-            },
-            {
-              label: translations['NAVBAR.THERAPY_ARTHRITIS_JOINT'],
-              icon: 'pi pi-heart',
-              routerLink: '/classes',
-              queryParams: { category: 'Arthritis' }
-            },
-            {
-              label: translations['NAVBAR.THERAPY_HYPERTENSION_HEART'],
-              icon: 'pi pi-heart',
-              routerLink: '/classes',
-              queryParams: { category: 'Hypertension' }
-            },
-            {
-              label: translations['NAVBAR.THERAPY_WOMENS_HEALTH'],
-              icon: 'pi pi-heart',
-              routerLink: '/classes',
-              queryParams: { category: 'WomensHealth' }
-            },
-            {
-              label: translations['NAVBAR.THERAPY_FACIAL_REJUVENATION'],
-              icon: 'pi pi-heart',
-              routerLink: '/classes',
-              queryParams: { category: 'FacialRejuvenation' }
-            },
-            {
-              separator: true
+              items: [
+                {
+                  label: translations['NAVBAR.THERAPY_BACK_PAIN'],
+                  routerLink: '/classes',
+                  queryParams: { category: 'BackPain' }
+                },
+                {
+                  label: translations['NAVBAR.THERAPY_NECK_SHOULDER'],
+                  routerLink: '/classes',
+                  queryParams: { category: 'NeckShoulder' }
+                },
+                {
+                  label: translations['NAVBAR.THERAPY_STRESS_ANXIETY'],
+                  routerLink: '/classes',
+                  queryParams: { category: 'StressAnxiety' }
+                },
+                {
+                  label: translations['NAVBAR.THERAPY_ARTHRITIS_JOINT'],
+                  routerLink: '/classes',
+                  queryParams: { category: 'Arthritis' }
+                },
+                {
+                  label: translations['NAVBAR.THERAPY_HYPERTENSION_HEART'],
+                  routerLink: '/classes',
+                  queryParams: { category: 'Hypertension' }
+                },
+                {
+                  label: translations['NAVBAR.THERAPY_WOMENS_HEALTH'],
+                  routerLink: '/classes',
+                  queryParams: { category: 'WomensHealth' }
+                },
+                {
+                  label: translations['NAVBAR.THERAPY_FACIAL_REJUVENATION'],
+                  routerLink: '/classes',
+                  queryParams: { category: 'FacialRejuvenation' }
+                }
+              ]
             },
             {
               label: translations['NAVBAR.GENERAL_CLASSES'],
               icon: 'pi pi-users',
-              routerLink: '/classes',
-              queryParams: { category: 'General' }
+              items: [
+                {
+                  label: 'Power Yoga',
+                  routerLink: '/classes',
+                  queryParams: { category: 'Power' }
+                },
+                {
+                  label: 'Restorative Yoga',
+                  routerLink: '/classes',
+                  queryParams: { category: 'Restorative' }
+                },
+                {
+                  label: 'Vinyasa Flow',
+                  routerLink: '/classes',
+                  queryParams: { category: 'Vinyasa' }
+                }
+              ]
             },
             {
               label: translations['NAVBAR.KIDS_CLASSES'],
               icon: 'pi pi-face-smile',
-              routerLink: '/classes',
-              queryParams: { category: 'Kids' }
+              items: [
+                {
+                  label: 'Kids Basics',
+                  routerLink: '/classes',
+                  queryParams: { category: 'Kids' }
+                }
+              ]
             },
             {
               separator: true

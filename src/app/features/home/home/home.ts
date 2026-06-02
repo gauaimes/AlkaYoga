@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -11,6 +11,7 @@ import { TextareaModule } from 'primeng/textarea';
 import { ToastModule } from 'primeng/toast';
 import { SelectModule } from 'primeng/select';
 import { MessageService } from 'primeng/api';
+import { CascadeSelectModule } from 'primeng/cascadeselect';
 
 @Component({
   selector: 'app-home',
@@ -24,18 +25,51 @@ import { MessageService } from 'primeng/api';
     TextareaModule, 
     ToastModule,
     SelectModule,
-    TranslateModule
+    TranslateModule,
+    CascadeSelectModule
   ],
   providers: [MessageService],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
-export class Home {
+export class Home implements OnInit {
   private fb = inject(FormBuilder);
   private http = inject(HttpClient);
   private messageService = inject(MessageService);
 
   isSubmitting = signal(false);
+  classCategories: any[] = [];
+
+  ngOnInit() {
+    this.classCategories = [
+        {
+            name: 'Therapeutic Yoga',
+            classes: [
+                { cname: 'Lower Back Pain & Sciatica', code: 'BackPain' },
+                { cname: 'Neck & Shoulder Tension', code: 'NeckShoulder' },
+                { cname: 'Stress & Anxiety Relief', code: 'StressAnxiety' },
+                { cname: 'Arthritis & Joint Care', code: 'Arthritis' },
+                { cname: 'Hypertension & Heart Health', code: 'Hypertension' },
+                { cname: "Women's Health", code: 'WomensHealth' },
+                { cname: 'Facial Rejuvenation', code: 'FacialRejuvenation' }
+            ]
+        },
+        {
+            name: 'General Yoga',
+            classes: [
+                { cname: 'Power Yoga', code: 'Power' },
+                { cname: 'Restorative Yoga', code: 'Restorative' },
+                { cname: 'Vinyasa Flow', code: 'Vinyasa' }
+            ]
+        },
+        {
+            name: 'Kids Yoga',
+            classes: [
+                { cname: 'Kids Basics', code: 'Kids' }
+            ]
+        }
+    ];
+  }
 
   countries = [
     { label: 'US (+1)', value: '+1' },
@@ -50,6 +84,7 @@ export class Home {
     email: ['', [Validators.required, Validators.email]],
     countryCode: ['+1', Validators.required],
     phone: [''],
+    interestedClass: [null],
     message: ['', Validators.required],
   });
 
