@@ -108,7 +108,7 @@ export class ProductsComponent implements OnInit {
     ];
 
     this.products = mockProducts;
-    
+
     // Extract unique categories
     const cats = [...new Set(this.products.map(p => p.category))];
     this.categories = ['All', ...cats];
@@ -116,16 +116,16 @@ export class ProductsComponent implements OnInit {
 
   get filteredProducts(): Product[] {
     let filtered = this.products;
-    
+
     if (this.selectedCategory !== 'All') {
       filtered = filtered.filter(p => p.category === this.selectedCategory);
     }
-    
+
     if (this.searchQuery) {
       const q = this.searchQuery.toLowerCase();
       filtered = filtered.filter(p => p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q));
     }
-    
+
     return filtered;
   }
 
@@ -135,10 +135,11 @@ export class ProductsComponent implements OnInit {
 
   addToCart(product: Product) {
     this.cartService.addToCart(product);
-    this.messageService.add({ 
-      severity: 'success', 
-      summary: 'Added to Cart', 
-      detail: `${product.title} has been added to your shopping cart.` 
+    this.messageService.clear();
+    this.messageService.add({
+      severity: 'success',
+      summary: 'Added to Cart',
+      detail: `${product.title} has been added to your shopping cart.`
     });
   }
 }

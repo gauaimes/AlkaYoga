@@ -67,7 +67,11 @@ export const appConfig: ApplicationConfig = {
     providers: [
         provideTranslateService({ defaultLanguage: 'en' }),
         provideTranslateHttpLoader({ prefix: './assets/i18n/', suffix: '.json' }),
-        provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'enabled' })), // <-- Essential: Enables your home page loading via router-outlet
+        provideRouter(routes, withInMemoryScrolling({
+            scrollPositionRestoration: 'enabled',
+            anchorScrolling: 'enabled',
+
+        })), // <-- Essential: Enables your home page loading via router-outlet
         provideHttpClient(withInterceptors([jwtInterceptor])),
         provideAnimationsAsync(), // <-- Added for responsive PrimeNG menus
         providePrimeNG({

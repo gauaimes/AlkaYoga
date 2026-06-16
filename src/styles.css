@@ -6,7 +6,8 @@
 @custom-variant dark (&:where(.my-app-dark, .my-app-dark *));
 
 /* 2. BASE CANVAS RESET */
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
   height: 100%;
@@ -22,7 +23,7 @@ body {
   background-color: var(--p-surface-0);
   color: var(--p-text-color);
   transition: background-color 0.3s ease, color 0.3s ease;
-  
+
 }
 
 
@@ -36,12 +37,24 @@ body {
   4. CLEAN ANIMATIONS
 */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .animate-fade-in {
   animation: fadeIn 0.8s ease-out;
+}
+
+img {
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 
@@ -89,4 +102,4 @@ body {
 
 .animate-fade-in {
   animation: fadeIn 1s ease-out forwards;
-} */ 
+} */

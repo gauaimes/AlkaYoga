@@ -1,0 +1,40 @@
+<section class="py-20 px-6 bg-surface-50 dark:bg-surface-950 min-h-screen text-surface-700 dark:text-surface-300">
+    <div
+        class="max-w-4xl mx-auto bg-white dark:bg-surface-900 rounded-[2rem] shadow-xl p-8 md:p-12 border border-surface-200 dark:border-surface-800">
+
+        <div class="flex gap-4 border-b border-surface-200 dark:border-surface-800 pb-4 mb-8">
+            <button (click)="activeTab.set('privacy')" [class.text-[#c58361]]="activeTab() === 'privacy'"
+                class="font-bold text-lg transition-colors cursor-pointer focus:outline-none">Privacy Policy</button>
+            <span class="text-surface-300">|</span>
+            <button (click)="activeTab.set('terms')" [class.text-[#c58361]]="activeTab() === 'terms'"
+                class="font-bold text-lg transition-colors cursor-pointer focus:outline-none">Terms of Use</button>
+        </div>
+
+        <div *ngIf="activeTab() === 'privacy'" class="flex flex-col gap-6 animate-fade-in">
+            <h1 class="text-3xl font-bold text-surface-900 dark:text-white">Privacy Policy</h1>
+            <p class="text-xs text-muted-color">Last Updated: June 2026</p>
+            <p class="leading-relaxed">At ALKA Mind & Body Yoga, accessible from alkayoga.com, one of our main
+                priorities is the privacy of our visitors. This Privacy Policy document contains types of information
+                that is collected and recorded by our platform and how we use it safely to manage your live therapeutic
+                video streams.</p>
+            <h3 class="text-xl font-bold text-[#c58361]">1. Information We Collect</h3>
+            <p class="leading-relaxed">When you register for an account or fill out our inquiry forms, we securely
+                collect personal metrics including your name, email address, phone number, and selected therapeutic
+                preferences to customize your yoga routines safely.</p>
+        </div>
+
+        <div *ngIf="activeTab() === 'terms'" class="flex flex-col gap-6 animate-fade-in">
+            <h1 class="text-3xl font-bold text-surface-900 dark:text-white">Terms of Use</h1>
+            <p class="text-xs text-muted-color">Last Updated: June 2026</p>
+            <p class="leading-relaxed">Welcome to ALKA Mind & Body Yoga. By accessing our platform and booking our live
+                streaming group or 1-on-1 therapeutic yoga sessions, you agree to comply with and be bound by the
+                following terms and conditions.</p>
+            <h3 class="text-xl font-bold text-[#c58361]">1. Medical & Liability Disclaimer</h3>
+            <p class="leading-relaxed">Our yoga classes are designed to aid restoration, but do not substitute for
+                professional medical treatment. Always consult your physician before undertaking any stretching or
+                breathing regimens if you suffer from severe health conditions like high blood pressure, back injuries,
+                or joint arthritis.</p>
+        </div>
+
+    </div>
+</section>

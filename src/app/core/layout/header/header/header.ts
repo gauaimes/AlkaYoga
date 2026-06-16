@@ -64,9 +64,9 @@ export class Header implements OnInit {
 
   updateMenu() {
     this.translateService.get([
-      'NAVBAR.HOME', 'NAVBAR.ABOUT', 'NAVBAR.CLASSES', 'NAVBAR.GENERAL_CLASSES', 'NAVBAR.KIDS_CLASSES', 
-      'NAVBAR.THERAPY_BACK_PAIN', 'NAVBAR.THERAPY_NECK_SHOULDER', 'NAVBAR.THERAPY_STRESS_ANXIETY', 
-      'NAVBAR.THERAPY_ARTHRITIS_JOINT', 'NAVBAR.THERAPY_HYPERTENSION_HEART', 'NAVBAR.THERAPY_WOMENS_HEALTH', 
+      'NAVBAR.HOME', 'NAVBAR.ABOUT', 'NAVBAR.CLASSES', 'NAVBAR.GENERAL_CLASSES', 'NAVBAR.KIDS_CLASSES',
+      'NAVBAR.THERAPY_BACK_PAIN', 'NAVBAR.THERAPY_NECK_SHOULDER', 'NAVBAR.THERAPY_STRESS_ANXIETY',
+      'NAVBAR.THERAPY_ARTHRITIS_JOINT', 'NAVBAR.THERAPY_HYPERTENSION_HEART', 'NAVBAR.THERAPY_WOMENS_HEALTH',
       'NAVBAR.THERAPY_FACIAL_REJUVENATION', 'NAVBAR.PRODUCTS', 'NAVBAR.CONTACT'
     ]).subscribe(translations => {
       this.items = [
@@ -77,7 +77,8 @@ export class Header implements OnInit {
         },
         {
           label: translations['NAVBAR.ABOUT'],
-          icon: 'pi pi-user'
+          icon: 'pi pi-user',
+          routerLink: '/about'
         },
         {
           label: translations['NAVBAR.CLASSES'],
@@ -173,7 +174,9 @@ export class Header implements OnInit {
         },
         {
           label: translations['NAVBAR.CONTACT'],
-          icon: 'pi pi-envelope'
+          icon: 'pi pi-envelope',
+          routerLink: '/',
+          fragment: 'contact-section'
         }
       ];
     });

@@ -1,0 +1,35 @@
+<section class="py-20 px-6 bg-surface-50 dark:bg-surface-950 min-h-screen">
+    <div class="max-w-5xl mx-auto">
+
+        <!-- Header Section -->
+        <div class="text-center mb-16 animate-fade-in">
+            <!-- FIXED: Changed to a standard string placeholder for now -->
+            <h1 class="text-4xl md:text-6xl font-bold text-surface-900 dark:text-surface-0 mb-4 tracking-tight">
+                Our Story
+            </h1>
+            <!-- FIXED: Removed the text tag junk here -->
+            <p class="text-lg text-muted-color max-w-2xl mx-auto italic">
+                "Rooted in nature, flowing with life."
+            </p>
+        </div>
+
+        <!-- Content Section -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="relative h-96 rounded-[2rem] overflow-hidden shadow-xl" (contextmenu)="$event.preventDefault()"
+                ondragstart="return false" onselectstart="return false">
+                <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop"
+                    alt="Yoga Philosophy" class="w-full h-full object-cover" />
+            </div>
+            <div class="flex flex-col gap-6">
+                <h2 class="text-3xl font-bold text-[#c58361]">Bridging Tradition and Therapy</h2>
+                <!-- FIXED: Cleaned up the text tags from this paragraph -->
+                <p class="text-surface-600 dark:text-surface-400 leading-relaxed">
+                    At ALKA Mind & Body Yoga, we believe yoga is more than exercise—it is a pathway to intentional
+                    healing. Our specialized therapeutic programs are designed to support your physical
+                    restoration and calm the mind safely.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
